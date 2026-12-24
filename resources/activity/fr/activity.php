@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'server' => [
+        'zomboidtools' => [
+            'mods' => 'Mods modifiés (:items objets, :mods mods)',
+            'mods_back' => 'Ancienne liste de mods rétablie',
+            'sandbox' => 'Règles modifiées (:count réglages)',
+            'sandbox_back' => 'Ancien fichier de règles rétabli',
+            'people_kick' => 'A expulsé :name',
+            'people_ban' => 'A banni :name',
+            'people_unban' => 'A levé le bannissement de :name',
+            'people_banid' => 'A banni le SteamID :name',
+            'people_unbanid' => 'A levé le bannissement du SteamID :name',
+            'people_level' => 'A changé le niveau d\'accès de :name',
+            'people_add' => 'A ajouté :name à la liste blanche',
+            'people_remove' => 'A supprimé le compte de :name',
+            'reset_zombies' => 'A réinitialisé les zombies et les animaux',
+            'reset_map' => 'A réinitialisé les zones explorées',
+            'reset_vehicles' => 'A réinitialisé les véhicules',
+            'reset_characters' => 'A réinitialisé les personnages',
+            'reset_world' => 'A réinitialisé tout le monde du jeu',
+            'reset_accounts' => 'A réinitialisé les comptes, la liste blanche et les bannissements',
+            'restarted_hand' => 'Serveur redémarré après avertissements',
+            'restarted_mods' => 'Serveur redémarré pour mettre à jour les mods',
+            'people' => 'Commande joueur pour :name',
+            'reset' => 'A réinitialisé des parties du monde',
+            'restore' => 'Copie de sécurité du monde remise',
+            'copy_deleted' => 'Copie de sécurité du monde supprimée',
+            'announce' => 'Envoyé aux joueurs : :text',
+            'restart' => 'Redémarrage prévu dans :minutes minutes',
+            'restart_off' => 'Redémarrage prévu annulé',
+            'watch_on' => 'Redémarrage après mise à jour activé',
+            'watch_off' => 'Redémarrage après mise à jour désactivé',
+            'restarted' => 'Serveur redémarré après avertissements',
+        ],
+    ],
+];

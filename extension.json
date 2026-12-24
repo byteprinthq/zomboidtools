@@ -1,0 +1,20 @@
+{
+  "id": "zomboidtools",
+  "name": "Tools for Project Zomboid",
+  "version": "1.0.1",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Workshop mods in step, sandbox rules as a form, people, world resets with a way back and restarts for Project Zomboid servers.",
+  "provider": "ToolsforProjectZomboid\\ToolsforProjectZomboidProvider",
+  "autoload": { "ToolsforProjectZomboid\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "zmbtl",
+    "screens": [
+      { "id": "main", "area": "server", "path": "zomboidtools", "permission": ["ext.zomboidtools.view"], "nav": { "label": "Tools for Project Zomboid", "icon": "biohazard", "order": 46 }, "when": { "runtime": true } }
+    ]
+  }
+}

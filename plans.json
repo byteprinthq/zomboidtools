@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "games": ["zomboid"],
+  "closing": "stays",
+  "limits": {
+    "mods": { "type": "number", "min": 0, "max": 600, "default": 0, "unit": "", "none": 0 },
+    "watch": { "type": "switch", "default": true }
+  }
+}

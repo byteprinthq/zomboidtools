@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'server' => [
+        'zomboidtools' => [
+            'mods' => 'Changed the mods (:items Workshop items, :mods mods)',
+            'mods_back' => 'Put the earlier mod list back',
+            'sandbox' => 'Changed sandbox rules (:count settings)',
+            'sandbox_back' => 'Put the earlier sandbox file back',
+            'people_kick' => 'Kicked :name',
+            'people_ban' => 'Banned :name',
+            'people_unban' => 'Lifted the ban of :name',
+            'people_banid' => 'Banned the SteamID :name',
+            'people_unbanid' => 'Lifted the ban of the SteamID :name',
+            'people_level' => 'Changed the access level of :name',
+            'people_add' => 'Added :name to the whitelist',
+            'people_remove' => 'Removed the account of :name',
+            'reset_zombies' => 'Reset the zombies and animals',
+            'reset_map' => 'Reset the explored areas',
+            'reset_vehicles' => 'Reset the vehicles',
+            'reset_characters' => 'Reset the characters',
+            'reset_world' => 'Reset the whole world',
+            'reset_accounts' => 'Reset accounts, whitelist and bans',
+            'restarted_hand' => 'Restarted the server after warnings',
+            'restarted_mods' => 'Restarted the server to get updated mods',
+            'people' => 'A player command for :name',
+            'reset' => 'Reset parts of the world',
+            'restore' => 'Put a world safety copy back',
+            'copy_deleted' => 'Deleted a world safety copy',
+            'announce' => 'Said to the players: :text',
+            'restart' => 'Planned a restart in :minutes minutes',
+            'restart_off' => 'Called off a planned restart',
+            'watch_on' => 'Switched on restarting after mod updates',
+            'watch_off' => 'Switched off restarting after mod updates',
+            'restarted' => 'Restarted the server after warnings',
+        ],
+    ],
+];

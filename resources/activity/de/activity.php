@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'server' => [
+        'zomboidtools' => [
+            'mods' => 'Mods geändert (:items Workshop-Objekte, :mods Mods)',
+            'mods_back' => 'Frühere Mod-Liste zurückgeholt',
+            'sandbox' => 'Sandbox-Regeln geändert (:count Einstellungen)',
+            'sandbox_back' => 'Frühere Sandbox-Datei zurückgeholt',
+            'people_kick' => 'Hat :name gekickt',
+            'people_ban' => 'Hat :name gebannt',
+            'people_unban' => 'Hat den Bann von :name aufgehoben',
+            'people_banid' => 'Hat die SteamID :name gebannt',
+            'people_unbanid' => 'Hat den Bann der SteamID :name aufgehoben',
+            'people_level' => 'Hat die Zugriffsstufe von :name geändert',
+            'people_add' => 'Hat :name zur Whitelist hinzugefügt',
+            'people_remove' => 'Hat das Konto von :name entfernt',
+            'reset_zombies' => 'Zombies und Tiere zurückgesetzt',
+            'reset_map' => 'Erkundete Gebiete zurückgesetzt',
+            'reset_vehicles' => 'Fahrzeuge zurückgesetzt',
+            'reset_characters' => 'Charaktere zurückgesetzt',
+            'reset_world' => 'Die ganze Welt zurückgesetzt',
+            'reset_accounts' => 'Konten, Whitelist und Banns zurückgesetzt',
+            'restarted_hand' => 'Server nach Warnungen neu gestartet',
+            'restarted_mods' => 'Server für Mod-Updates neu gestartet',
+            'people' => 'Spielerbefehl für :name',
+            'reset' => 'Teile der Welt zurückgesetzt',
+            'restore' => 'Welt-Sicherheitskopie zurückgeholt',
+            'copy_deleted' => 'Welt-Sicherheitskopie gelöscht',
+            'announce' => 'An die Spieler gesendet: :text',
+            'restart' => 'Neustart in :minutes Minuten geplant',
+            'restart_off' => 'Geplanten Neustart abgesagt',
+            'watch_on' => 'Neustart nach Mod-Updates eingeschaltet',
+            'watch_off' => 'Neustart nach Mod-Updates ausgeschaltet',
+            'restarted' => 'Server nach Warnungen neu gestartet',
+        ],
+    ],
+];

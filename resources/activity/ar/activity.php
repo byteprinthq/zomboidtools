@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'server' => [
+        'zomboidtools' => [
+            'mods' => 'غيّر المودات (:items عنصر ورشة، :mods مود)',
+            'mods_back' => 'أعاد قائمة المودات السابقة',
+            'sandbox' => 'غيّر قواعد اللعب (:count إعداد)',
+            'sandbox_back' => 'أعاد ملف القواعد السابق',
+            'people_kick' => 'طرد :name',
+            'people_ban' => 'حظر :name',
+            'people_unban' => 'ألغى حظر :name',
+            'people_banid' => 'حظر معرّف Steam :name',
+            'people_unbanid' => 'ألغى حظر معرّف Steam :name',
+            'people_level' => 'غيّر مستوى صلاحية :name',
+            'people_add' => 'أضاف :name إلى القائمة البيضاء',
+            'people_remove' => 'حذف حساب :name',
+            'reset_zombies' => 'أعاد ضبط الزومبي والحيوانات',
+            'reset_map' => 'أعاد ضبط المناطق المستكشفة',
+            'reset_vehicles' => 'أعاد ضبط المركبات',
+            'reset_characters' => 'أعاد ضبط الشخصيات',
+            'reset_world' => 'أعاد ضبط العالم كله',
+            'reset_accounts' => 'أعاد ضبط الحسابات والقائمة البيضاء والحظر',
+            'restarted_hand' => 'أعاد تشغيل الخادم بعد التنبيهات',
+            'restarted_mods' => 'أعاد تشغيل الخادم للحصول على تحديثات المودات',
+            'people' => 'أمر على اللاعب :name',
+            'reset' => 'أعاد ضبط أجزاء من العالم',
+            'restore' => 'أعاد نسخة أمان للعالم',
+            'copy_deleted' => 'حذف نسخة أمان للعالم',
+            'announce' => 'أرسل للاعبين: :text',
+            'restart' => 'جدول إعادة تشغيل بعد :minutes دقيقة',
+            'restart_off' => 'ألغى إعادة تشغيل مجدولة',
+            'watch_on' => 'فعّل إعادة التشغيل بعد تحديث المودات',
+            'watch_off' => 'عطّل إعادة التشغيل بعد تحديث المودات',
+            'restarted' => 'أعاد تشغيل الخادم بعد التنبيهات',
+        ],
+    ],
+];

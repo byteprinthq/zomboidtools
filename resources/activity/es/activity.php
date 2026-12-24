@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'server' => [
+        'zomboidtools' => [
+            'mods' => 'Cambió los mods (:items elementos, :mods mods)',
+            'mods_back' => 'Restauró la lista de mods anterior',
+            'sandbox' => 'Cambió reglas de sandbox (:count ajustes)',
+            'sandbox_back' => 'Restauró el archivo de sandbox anterior',
+            'people_kick' => 'Expulsó a :name',
+            'people_ban' => 'Vetó a :name',
+            'people_unban' => 'Quitó el veto a :name',
+            'people_banid' => 'Vetó el SteamID :name',
+            'people_unbanid' => 'Quitó el veto al SteamID :name',
+            'people_level' => 'Cambió el nivel de acceso de :name',
+            'people_add' => 'Añadió a :name a la lista blanca',
+            'people_remove' => 'Quitó la cuenta de :name',
+            'reset_zombies' => 'Reinició los zombis y animales',
+            'reset_map' => 'Reinició las zonas exploradas',
+            'reset_vehicles' => 'Reinició los vehículos',
+            'reset_characters' => 'Reinició los personajes',
+            'reset_world' => 'Reinició el mundo entero',
+            'reset_accounts' => 'Reinició cuentas, lista blanca y vetos',
+            'restarted_hand' => 'Reinició el servidor tras avisar',
+            'restarted_mods' => 'Reinició el servidor para actualizar los mods',
+            'people' => 'Orden de jugador para :name',
+            'reset' => 'Reinició partes del mundo',
+            'restore' => 'Restauró una copia del mundo',
+            'copy_deleted' => 'Eliminó una copia del mundo',
+            'announce' => 'Dijo a los jugadores: :text',
+            'restart' => 'Programó un reinicio en :minutes minutos',
+            'restart_off' => 'Canceló un reinicio programado',
+            'watch_on' => 'Activó el reinicio tras actualizaciones',
+            'watch_off' => 'Desactivó el reinicio tras actualizaciones',
+            'restarted' => 'Reinició el servidor tras avisar',
+        ],
+    ],
+];

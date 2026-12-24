@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Boards nailed over a window, and somebody looking through the gap. -->
+  <rect x="88" y="168" width="336" height="168" rx="40" fill="#2b3328"/>
+  <ellipse cx="200" cy="256" rx="38" ry="30" fill="#b7e25a"/>
+  <ellipse cx="314" cy="256" rx="38" ry="30" fill="#b7e25a"/>
+  <circle cx="210" cy="260" r="13" fill="#2b3328"/>
+  <circle cx="304" cy="260" r="13" fill="#2b3328"/>
+  <g transform="rotate(-6 256 130)">
+    <rect x="30" y="76" width="452" height="108" rx="30" fill="#c8894a"/>
+    <circle cx="80" cy="130" r="17" fill="#2b3328"/>
+    <circle cx="432" cy="130" r="17" fill="#2b3328"/>
+  </g>
+  <g transform="rotate(5 256 382)">
+    <rect x="30" y="328" width="452" height="108" rx="30" fill="#c8894a"/>
+    <circle cx="80" cy="382" r="17" fill="#2b3328"/>
+    <circle cx="432" cy="382" r="17" fill="#2b3328"/>
+  </g>
+</svg>

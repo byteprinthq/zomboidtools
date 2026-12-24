@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'server' => [
+        'zomboidtools' => [
+            'mods' => '修改了模组（:items 个物品，:mods 个模组）',
+            'mods_back' => '恢复了之前的模组列表',
+            'sandbox' => '修改了沙盒规则（:count 项）',
+            'sandbox_back' => '恢复了之前的沙盒文件',
+            'people_kick' => '踢出了 :name',
+            'people_ban' => '封禁了 :name',
+            'people_unban' => '解除了对 :name 的封禁',
+            'people_banid' => '封禁了 SteamID :name',
+            'people_unbanid' => '解除了对 SteamID :name 的封禁',
+            'people_level' => '更改了 :name 的权限级别',
+            'people_add' => '将 :name 加入白名单',
+            'people_remove' => '移除了 :name 的账号',
+            'reset_zombies' => '重置了僵尸和动物',
+            'reset_map' => '重置了已探索区域',
+            'reset_vehicles' => '重置了载具',
+            'reset_characters' => '重置了角色',
+            'reset_world' => '重置了整个世界',
+            'reset_accounts' => '重置了账号、白名单和封禁',
+            'restarted_hand' => '提醒后重启了服务器',
+            'restarted_mods' => '为获取模组更新而重启了服务器',
+            'people' => '对 :name 执行了玩家命令',
+            'reset' => '重置了世界的部分内容',
+            'restore' => '恢复了世界安全副本',
+            'copy_deleted' => '删除了世界安全副本',
+            'announce' => '向玩家发送：:text',
+            'restart' => '安排 :minutes 分钟后重启',
+            'restart_off' => '取消了计划的重启',
+            'watch_on' => '开启了模组更新后重启',
+            'watch_off' => '关闭了模组更新后重启',
+            'restarted' => '提醒后重启了服务器',
+        ],
+    ],
+];
