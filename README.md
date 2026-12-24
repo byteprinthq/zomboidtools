@@ -3,6 +3,8 @@
 What a person who runs a Project Zomboid server does by hand, on one page: Workshop mods that stay in step, sandbox rules as a form, players, world resets with a
 way back, and restarts with warnings.
 
+Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+
 ![The overview of a Project Zomboid server with a planned restart, players, day in the game and mods](art/page.webp)
 
 This is not an official tool. It has nothing to do with The Indie Stone or Valve.
@@ -148,11 +150,16 @@ What was set in the game stays. Safety copies stay in the folder `.zomboidtools`
 
 Tests: `tests/units.php` for reading and counting, `tests/panel.php` for every route and whole jobs with the pretended server (see its first lines).
 
-By Zrzur. Project Zomboid is a trademark of The Indie Stone, used here only to say what this is for.
+## Made by Zrzur
+
+This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
+
+Project Zomboid is a trademark of The Indie Stone, used here only to say what this is for.
 
 ## Licence
 
-[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 Zrzur. In plain words (the licence itself is what counts):
+[PolyForm Perimeter 1.0.0](LICENSE). Copyright (c) 2026 [Zrzur](https://zrzur.com). In plain words (the licence itself is what counts):
 
 - You may use it for free, also on a panel you earn money with.
 - You may read the code, change it for yourself, and send changes back.
