@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave' => 'لم تُحفظ تغييراتك. هل تغادر الصفحة؟',
     'title' => 'أدوات Project Zomboid',
     'menu' => 'أدوات Project Zomboid',
     'description' => 'مودات الورشة وقواعد اللعب واللاعبون وإعادة ضبط العالم وإعادة التشغيل لخوادم Project Zomboid.',

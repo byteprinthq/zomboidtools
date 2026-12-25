@@ -1,10 +1,11 @@
-import { Alert, Button, Card, Dialog, Input, Switch, TextArea, toast, useServerPermission } from '@pterodactyl/sdk';
+import { Alert, Button, Card, Dialog, Input, Switch, TextArea, toast, useServerPermission, useNavigationBlocker } from '@pterodactyl/sdk';
 import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useChange, useRead, type Lists, type Looked, type ModsData } from './api';
 import { Ask, Diff, Dot, Name, Pending, Quiet, Small } from './ui';
 import { warned } from './warnings';
 import { exactly, useWords } from './words';
+import { sure } from './address';
 
 const bare = (mod: string) => mod.replace(/^\\+/, '');
 const same = (a: Lists, b: Lists) => JSON.stringify([a.items, a.mods, a.maps]) === JSON.stringify([b.items, b.mods, b.maps]);
@@ -102,6 +103,7 @@ export function Mods() {
         setPicked(Object.fromEntries(found.items.map((item) => [item.id, item.mods.length === 1 ? item.mods : []])));
     }, false);
 
+    useNavigationBlocker(() => !!data?.ini && !!draft && data.sum === base && JSON.stringify(draft) !== JSON.stringify(data.lists), { confirm: sure(t('leave')) });
     if (!data) return <Pending error={query.error} again={() => query.refetch()} />;
     if (!data.ini) return <Alert type='warning' title={t('mods.no_ini')}>{t('mods.no_ini_about', { path: data.path })}</Alert>;
     if (!draft) return <Pending error={null} again={() => query.refetch()} />;

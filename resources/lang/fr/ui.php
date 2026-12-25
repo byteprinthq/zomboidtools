@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave' => 'Tes modifications ne sont pas enregistrées. Quitter la page ?',
     'title' => 'Outils pour Project Zomboid',
     'menu' => 'Outils pour Project Zomboid',
     'description' => 'Mods du Workshop, règles du bac à sable, joueurs, réinitialisation du monde et redémarrages pour les serveurs Project Zomboid.',

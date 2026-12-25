@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave' => 'You have unsaved changes. Leave this page?',
     'title' => 'Tools for Project Zomboid',
     'menu' => 'Tools for Project Zomboid',
     'description' => 'Workshop mods, sandbox rules, people, world resets and restarts for Project Zomboid servers.',

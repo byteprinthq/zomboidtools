@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave' => 'Deine Änderungen sind nicht gespeichert. Seite verlassen?',
     'title' => 'Werkzeuge für Project Zomboid',
     'menu' => 'Werkzeuge für Project Zomboid',
     'description' => 'Workshop-Mods, Sandbox-Regeln, Spieler, Welt-Resets und Neustarts für Project-Zomboid-Server.',

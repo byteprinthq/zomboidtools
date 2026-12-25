@@ -1,5 +1,6 @@
 import { PageHeading, ServerContentBlock, useServerPermission } from '@pterodactyl/sdk';
-import { useEffect, useState, type ComponentType } from 'react';
+import { useEffect, type ComponentType } from 'react';
+import { useAddress } from './address';
 import { Mods } from './Mods';
 import { Overview } from './Overview';
 import { People } from './People';
@@ -12,8 +13,6 @@ export type Go = (part: string) => void;
 
 const parts: Record<string, ComponentType<{ go: Go }>> = { overview: Overview, mods: Mods, sandbox: Sandbox, people: People, world: World, restarts: Restarts };
 
-const asked = () => new URLSearchParams(location.hash.slice(1)).get('part') ?? '';
-
 export default function Page() {
     const { t, silent, dir } = useWords();
     const files = useServerPermission('file.read');
@@ -24,18 +23,13 @@ export default function Page() {
     const restart = useServerPermission('ext.zomboidtools.restart');
     const console = useServerPermission('control.console');
     const open = ['overview', files && reads && 'mods', sandbox && files && reads && 'sandbox', people && files && reads && 'people', world && files && reads && 'world', restart && console && 'restarts'].filter((one) => typeof one === 'string');
-    const [chosen, setChosen] = useState(asked);
+    const [chosen, go] = useAddress();
     const part = open.includes(chosen) ? chosen : 'overview';
     const Part = parts[part]!;
     // On a phone the tabs scroll sideways.
     useEffect(() => {
         document.getElementById(`zmbtl-tab-${part}`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }, [part, silent]);
-    const go: Go = (to) => {
-        setChosen(to);
-        // So that a reload or a link leads to the same part.
-        history.replaceState(history.state, '', `#part=${to}`);
-    };
 
     if (silent) return null;
 
@@ -43,7 +37,7 @@ export default function Page() {
         <ServerContentBlock title={t('title')}>
             <div dir={dir} className='zmbtl-page'>
                 <PageHeading title={t('title')} description={t('about')} />
-                <div role='tablist' aria-label={t('title')} className='zmbtl-tabs'>
+                <div role='tablist' data-game-parts='1' aria-label={t('title')} className='zmbtl-tabs'>
                     {open.map((one, n) => (
                         <button
                             key={one}
@@ -60,7 +54,7 @@ export default function Page() {
                                 const step = event.key === 'ArrowRight' ? right : event.key === 'ArrowLeft' ? -right : 0;
                                 if (!step) return;
                                 const next = open[(n + step + open.length) % open.length]!;
-                                go(next);
+                                go(next, true);
                                 document.getElementById(`zmbtl-tab-${next}`)?.focus();
                             }}
                         >

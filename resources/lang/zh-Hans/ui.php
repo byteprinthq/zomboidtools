@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave' => '你的更改尚未保存。要离开页面吗？',
     'title' => 'Project Zomboid 工具',
     'menu' => 'Project Zomboid 工具',
     'description' => 'Project Zomboid 服务器的创意工坊模组、沙盒规则、玩家、世界重置和重启。',

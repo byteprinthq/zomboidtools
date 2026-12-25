@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'leave' => 'Tus cambios no están guardados. ¿Salir de la página?',
     'title' => 'Herramientas para Project Zomboid',
     'menu' => 'Herramientas para Project Zomboid',
     'description' => 'Mods del Workshop, reglas de sandbox, jugadores, reinicios del mundo y del servidor para Project Zomboid.',

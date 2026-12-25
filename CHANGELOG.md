@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+- Each tab is a step the browser's back button takes back, and a link to a tab works while the page is open. Old links stay.
+- Changes that are not saved are no longer lost without a word: the page asks before a tab, a link or the back button leaves them.
+- With Roost 2.4 the tabs stand in one row with the other pages of the game.
+- Limits of requests count for themselves, no longer together with those of other extensions.
+
 ## 1.0.1
 
 - A large reset no longer makes its safety copy unreadable; one damaged note no longer hides the others.

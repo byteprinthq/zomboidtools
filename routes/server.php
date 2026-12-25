@@ -12,13 +12,13 @@ use ToolsforProjectZomboid\WorldController;
 // /api/client/servers/{server}/extensions/zomboidtools. The panel lets every person of a server through: each action checks its own rights.
 Route::get('/here', [ServerController::class, 'here']);
 Route::get('/overview', [ServerController::class, 'overview']);
-Route::post('/announce', [ServerController::class, 'announce'])->middleware('throttle:20,1');
+Route::post('/announce', [ServerController::class, 'announce'])->middleware('throttle:20,1,zomboid-announce');
 Route::post('/restart', [ServerController::class, 'restart']);
 Route::delete('/restart', [ServerController::class, 'cancel']);
 Route::put('/watch', [ServerController::class, 'watch']);
 
 Route::get('/mods', [ModsController::class, 'index']);
-Route::post('/mods/look', [ModsController::class, 'look'])->middleware('throttle:30,1');
+Route::post('/mods/look', [ModsController::class, 'look'])->middleware('throttle:30,1,zomboid-look');
 Route::put('/mods', [ModsController::class, 'save']);
 Route::post('/mods/undo', [ModsController::class, 'undo']);
 
@@ -28,7 +28,7 @@ Route::post('/sandbox/undo', [SandboxController::class, 'undo']);
 
 Route::get('/people', [PeopleController::class, 'index']);
 Route::get('/people/online', [PeopleController::class, 'online']);
-Route::post('/people', [PeopleController::class, 'act'])->middleware('throttle:60,1');
+Route::post('/people', [PeopleController::class, 'act'])->middleware('throttle:60,1,zomboid-people');
 
 Route::get('/world', [WorldController::class, 'index']);
 Route::post('/world/reset', [WorldController::class, 'reset']);

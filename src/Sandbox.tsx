@@ -1,9 +1,10 @@
-import { Alert, Button, Card, Input, Select, Switch, toast, useServerPermission } from '@pterodactyl/sdk';
+import { Alert, Button, Card, Input, Select, Switch, toast, useServerPermission, useNavigationBlocker } from '@pterodactyl/sdk';
 import { useState } from 'react';
 import { useChange, useRead, type Field, type Sandbox as Data } from './api';
 import { changes, PRESETS, type Value } from './presets';
 import { Ask, Dot, Name, Pending, Quiet, Small } from './ui';
 import { exactly, useWords } from './words';
+import { sure } from './address';
 
 /** "WaterShutModifier" as "Water shut modifier": the names of the game, made readable. */
 export const label = (key: string) => {
@@ -47,6 +48,7 @@ export function Sandbox() {
     });
 
     const data = query.data;
+    useNavigationBlocker(() => !!data?.fields?.some((field) => field.path in values && values[field.path] !== field.value), { confirm: sure(t('leave')) });
     if (!data) return <Pending error={query.error} again={() => query.refetch()} />;
     if (!data.found) return <Alert type='info' title={t('sandbox.none')}>{t('sandbox.none_about', { path: data.path })}</Alert>;
     if (!data.readable) return <Alert type='warning' title={t('sandbox.unreadable')}>{t('sandbox.unreadable_about', { path: data.path })}</Alert>;

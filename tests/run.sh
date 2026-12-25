@@ -35,6 +35,7 @@ if [ "$code" = 0 ] && [ -n "$count" ]; then echo "page: $count right"; else prin
 part units 300
 ls tests/samples/*.lua >/dev/null 2>&1 || echo "skipped: real sandbox files of the game, which are not ours to keep in the repository"
 part panel 900
+part limits 60
 
 docker exec $own "$box" timeout 300 php /tmp/zmbtl/tests/panel.php clean >/dev/null || { echo "clean: FAILED"; bad=1; }
 docker exec "$box" rm -rf /tmp/zmbtl
