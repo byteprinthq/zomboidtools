@@ -16,7 +16,7 @@ docker image inspect "$image" >/dev/null 2>&1 || docker build -q -t "$image" tes
 docker exec "$box" sh -c 'rm -rf /tmp/zmbtl; mkdir -p /tmp/zmbtl' && tar -cf - tests php plans.json database resources | docker exec -i "$box" tar -C /tmp/zmbtl -xf - || { echo "panel: did not run, the files could not be copied"; exit 1; }
 
 part() {
-    out=$(docker exec $own "$box" timeout "$2" php "/tmp/zmbtl/tests/$1.php" 2>&1)
+    out=$(docker exec $own "$box" timeout "$2" php "/tmp/zmbtl/tests/$1.php" "${@:3}" 2>&1)
     code=$?
     last=$(printf '%s\n' "$out" | tail -1)
     count=$(printf '%s' "$last" | sed -n -e 's/^\([0-9]*\) asked, 0 wrong$/\1/p' -e 's/^All \([0-9]*\) right\.$/\1/p')
@@ -34,7 +34,8 @@ count=$(printf '%s\n' "$out" | tail -1 | sed -n 's/^\([0-9]*\) asked, 0 wrong$/\
 if [ "$code" = 0 ] && [ -n "$count" ]; then echo "page: $count right"; else printf '%s\n' "$out" | tail -25; echo "page: FAILED (code $code)"; bad=1; fi
 part units 300
 ls tests/samples/*.lua >/dev/null 2>&1 || echo "skipped: real sandbox files of the game, which are not ours to keep in the repository"
-part panel 900
+# The limits need a server with the game: the panel test leaves its own there, "clean" takes it away.
+part panel 900 keep
 part limits 60
 
 docker exec $own "$box" timeout 300 php /tmp/zmbtl/tests/panel.php clean >/dev/null || { echo "clean: FAILED"; bad=1; }

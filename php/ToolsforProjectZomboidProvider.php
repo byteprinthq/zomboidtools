@@ -32,7 +32,10 @@ final class ToolsforProjectZomboidProvider extends ExtensionProvider
             Setting::make('steam', 'steam', true, ['boolean'])->field('toggle')->label($say('steam'))->help($say('steam_help')),
             Setting::make('copies', 'copies', 20, ['integer', 'between:1,100'])->field('number')->label($say('copies'))->help($say('copies_help')),
         ]));
-        $this->registerApiRoutes();
+        // Only for our own addresses: routes nobody asks for make every page of the panel slower.
+        if (OwnRoutes::needed($this->id())) {
+            $this->registerApiRoutes();
+        }
         // The menu of every server asks this: it goes along with the panel's own answer.
         Along::with($this->id(), fn (User $user, Server $server): array => ['fits' => $user->can('ext.zomboidtools.view', $server) && Place::fits($server)]);
         $this->registerSchedule(function (Schedule $schedule): void {

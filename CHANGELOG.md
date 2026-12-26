@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- Every page of the panel starts faster: the addresses of Tools for Project Zomboid are only read when somebody asks for them
+- The README says what is kept before a change and which tables stay when it is removed
+
 ## 1.0.2
 
 - Each tab is a step the browser's back button takes back, and a link to a tab works while the page is open. Old links stay.

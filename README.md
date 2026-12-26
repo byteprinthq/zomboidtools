@@ -20,7 +20,7 @@ A page "Tools for Project Zomboid" on every server that runs the game:
 - **Mods**: paste Workshop links, numbers or a collection. `WorkshopItems`, `Mods` and `Map` are kept together: maps of a mod are put above the map of the game, and
   removing an item takes its mods and maps with it. The page reads what the server downloaded and names what is wrong (a mod that is missing, listed twice, needs
   another one or stands before it, a map that is not listed or stands too low, an item with nothing switched on, an update waiting). One press repairs order and
-  doubles. The change is shown before it is written, a copy of the old file is kept and the last change can be undone. The list can be copied or pasted as three lines.
+  doubles. The change is shown before it is written, the old `WorkshopItems`, `Mods` and `Map` lines are kept, and the last change can be undone. The list can be copied or pasted as three lines.
 - **Sandbox rules**: `SandboxVars.lua` as a form with the game's own explanations and choices, taken from your file. Four presets with a preview. Only the values you
   change are rewritten; every other byte, also settings from mods, stays. The file is never run as code; a file with anything else in it is left alone.
 - **Players**: who is on, accounts and whitelist, access levels, kick, ban and lift bans. Done with the game's own commands; the server's answer is shown.
@@ -142,7 +142,9 @@ Shown on Project Zomboid eggs. Limits: Workshop items per server, and whether re
 
     byp remove zomboidtools
 
-What was set in the game stays. Safety copies stay in the folder `.zomboidtools` of each server. The table `zomboidtools_servers` stays in the database.
+What was set in the game stays. Safety copies stay in the folder `.zomboidtools` of each server. The tables `zomboidtools_servers` (restarts and messages that are planned or set) and `zomboidtools_moves` (the list of world resets) stay in the
+panel's database and are used again after a new install. `DROP TABLE zomboidtools_moves, zomboidtools_servers;` and
+`DELETE FROM migrations WHERE migration LIKE '%zomboidtools%';` remove them.
 
 ## Build it yourself
 
