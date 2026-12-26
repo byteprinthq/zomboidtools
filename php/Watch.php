@@ -15,6 +15,13 @@ final class Watch
 {
     private const int EVERY = 600;
 
+    /** Asked before anything runs: is a restart planned, are mods watched and due, or did a piece of work lose its worker? */
+    public static function waits(): bool
+    {
+        return (bool) rescue(fn (): bool => Plan::query()->whereNotNull('at')->orWhere(fn ($query) => $query->where('watch', true)->where('checked_at', '<=', time() - self::EVERY))->exists()
+            || Move::query()->whereNull('why')->where('beat', '<', time() - Move::QUIET)->exists(), false, false);
+    }
+
     /** Runs inside the scheduler: only asks what there is to do and hands it to the queue. */
     public static function tick(): void
     {

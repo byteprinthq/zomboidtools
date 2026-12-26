@@ -13,7 +13,7 @@
     --zmbtl-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
 }
 .zmbtl-page :is(button, h2, h3, h4),
-[role='dialog']:has(.zmbtl-ask) :is(button, h2, h3, h4) {
+[role='dialog'][data-zomboidtools] :is(button, h2, h3, h4) {
     letter-spacing: normal;
     text-transform: none;
 }
@@ -21,7 +21,7 @@
     background: none;
 }
 .zmbtl-page .zmbtl-text,
-[role='dialog']:has(.zmbtl-ask) .zmbtl-text {
+[role='dialog'][data-zomboidtools] .zmbtl-text {
     border-color: var(--border);
     background: none;
     color: var(--foreground);

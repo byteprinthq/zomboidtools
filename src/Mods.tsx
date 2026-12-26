@@ -6,6 +6,7 @@ import { Ask, Diff, Dot, Name, Pending, Quiet, Small } from './ui';
 import { warned } from './warnings';
 import { exactly, useWords } from './words';
 import { sure } from './address';
+import { mark } from './mark';
 
 const bare = (mod: string) => mod.replace(/^\\+/, '');
 const same = (a: Lists, b: Lists) => JSON.stringify([a.items, a.mods, a.maps]) === JSON.stringify([b.items, b.mods, b.maps]);
@@ -312,7 +313,7 @@ export function Mods() {
                 </ul>
             </Ask>
             <Dialog hideCloseIcon open={text !== null} title={t('mods.text')} onClose={() => setText(null)}>
-                <div className='zmbtl-ask' dir={dir}>
+                <div ref={mark} className='zmbtl-ask' dir={dir}>
                     <Quiet>{t('mods.text_about')}</Quiet>
                     <TextArea className='zmbtl-code' dir='ltr' rows={8} spellCheck={false} aria-label={t('mods.text')} value={text ?? ''} onChange={(event) => setText(event.target.value)} />
                     {text !== null && !imported && <p className='zmbtl-wrong'>{t('mods.text_wrong')}</p>}

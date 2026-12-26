@@ -39,7 +39,8 @@ final class ToolsforProjectZomboidProvider extends ExtensionProvider
         // The menu of every server asks this: it goes along with the panel's own answer.
         Along::with($this->id(), fn (User $user, Server $server): array => ['fits' => $user->can('ext.zomboidtools.view', $server) && Place::fits($server)]);
         $this->registerSchedule(function (Schedule $schedule): void {
-            $schedule->call(Watch::tick(...))->everyMinute()->name('zomboidtools:watch')->withoutOverlapping(5);
+            // Only when something is planned or waits: a panel that does not use it runs nothing.
+            $schedule->call(Watch::tick(...))->everyMinute()->name('zomboidtools:watch')->withoutOverlapping(5)->when(Watch::waits(...));
         });
     }
 }

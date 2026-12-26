@@ -249,7 +249,12 @@ try {
     $is('a cancelled restart never happens', [$quits, 'running'], [count(array_keys($told(), 'quit', true)), $state()]);
 
     // Told through Zrzur, and written in words.
-    $is('Zrzur heard', true, in_array('event restart_coming', \ZrzurBot\Hand::$told, true) && in_array('event reset_done', \ZrzurBot\Hand::$told, true));
+    // The extension only talks to Zrzur Bot where the panel has it; most panels do not.
+    if (app(\Pterodactyl\Services\Extensions\ExtensionRepository::class)->enabled()->has('zrzurbot')) {
+        $is('Zrzur heard', true, in_array('event restart_coming', \ZrzurBot\Hand::$told, true) && in_array('event reset_done', \ZrzurBot\Hand::$told, true));
+    } else {
+        echo "skipped: 'Zrzur heard', this panel has no Zrzur Bot\n";
+    }
     $events = \Illuminate\Support\Facades\DB::table('activity_logs')->where('event', 'like', 'server:zomboidtools.%')->where('timestamp', '>=', now()->subHour())->distinct()->pluck('event')->all();
     $is('one word per thing', [], array_values(array_diff(['server:zomboidtools.people_kick', 'server:zomboidtools.people_add', 'server:zomboidtools.reset_zombies', 'server:zomboidtools.reset_world', 'server:zomboidtools.restarted_hand'], $events)));
     $unsaid = [];
