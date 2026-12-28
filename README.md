@@ -3,7 +3,7 @@
 What a person who runs a Project Zomboid server does by hand, on one page: Workshop mods that stay in step, sandbox rules as a form, players, world resets with a
 way back, and restarts with warnings.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The overview of a Project Zomboid server with a planned restart, players, day in the game and mods](art/page.webp)
 
@@ -92,20 +92,20 @@ Say something to everybody, restart with warnings, or restart by itself after a 
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/zomboidtools/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/zomboidtools/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/zomboidtools
+    blx install https://github.com/bloxent/zomboidtools
 
 The queue worker and the scheduler of the panel have to run, as the panel itself needs them.
 
 Seven languages: English, Arabic, German, French, Spanish, Russian, Chinese. The panel takes the word in its menu from the package, so that one stays
-English unless the extension [Languages](https://github.com/byteprinthq/languages) is installed.
+English unless the extension [Languages](https://github.com/bloxent/languages) is installed.
 
 ## Settings (admin)
 
@@ -149,7 +149,7 @@ Shown on Project Zomboid eggs. Limits: Workshop items per server, and whether re
 
 ## Remove it
 
-    byp remove zomboidtools
+    blx remove zomboidtools
 
 What was set in the game stays. Safety copies stay in the folder `.zomboidtools` of each server. The tables `zomboidtools_servers` (restarts and messages that are planned or set) and `zomboidtools_moves` (the list of world resets) stay in the
 panel's database and are used again after a new install. `DROP TABLE zomboidtools_moves, zomboidtools_servers;` and
@@ -157,13 +157,13 @@ panel's database and are used again after a new install. `DROP TABLE zomboidtool
 
 ## Build it yourself
 
-    byp dev
+    blx dev
 
 Tests: `tests/units.php` for reading and counting, `tests/panel.php` for every route and whole jobs with the pretended server (see its first lines).
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 Project Zomboid is a trademark of The Indie Stone, used here only to say what this is for.
@@ -179,3 +179,5 @@ Project Zomboid is a trademark of The Indie Stone, used here only to say what th
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
